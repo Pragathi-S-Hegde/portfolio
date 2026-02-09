@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import headerImg from "../assets/img/header-img.svg";
 import { ArrowRightCircle } from "react-bootstrap-icons";
@@ -14,11 +14,11 @@ export const Banner = () => {
   const toRotate = ["Frontend Developer"];
   const period = 1800;
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-useEffect(() => {
-  const tick = () => {
+  // ✅ ESLINT-SAFE tick function
+  const tick = useCallback(() => {
     const i = loopNum % toRotate.length;
     const fullText = toRotate[i];
+
     const updatedText = isDeleting
       ? fullText.substring(0, text.length - 1)
       : fullText.substring(0, text.length + 1);
@@ -33,11 +33,13 @@ useEffect(() => {
       setLoopNum((prev) => prev + 1);
       setDelta(400);
     }
-  };
+  }, [isDeleting, loopNum, text, period, toRotate]);
 
-  const timer = setTimeout(tick, delta);
-  return () => clearTimeout(timer);
-}, [text]);
+  // ✅ ESLINT-SAFE useEffect
+  useEffect(() => {
+    const timer = setTimeout(tick, delta);
+    return () => clearTimeout(timer);
+  }, [tick, delta]);
 
   return (
     <section className="banner" id="home">
@@ -65,8 +67,8 @@ useEffect(() => {
                     I am an enthusiastic <strong>Frontend Developer</strong>{" "}
                     currently working as a{" "}
                     <strong>Software Engineer Trainee at Saksoft</strong>,
-                    actively contributing to the development of responsive and
-                    user-friendly web applications.
+                    actively contributing to responsive and user-friendly
+                    web applications.
                   </p>
 
                   <button
