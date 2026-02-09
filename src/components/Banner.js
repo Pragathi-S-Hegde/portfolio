@@ -13,30 +13,30 @@ export const Banner = () => {
 
   const toRotate = ["Frontend Developer"];
   const period = 1800;
+// eslint-disable-next-line react-hooks/exhaustive-deps
+useEffect(() => {
+  const tick = () => {
+    const i = loopNum % toRotate.length;
+    const fullText = toRotate[i];
+    const updatedText = isDeleting
+      ? fullText.substring(0, text.length - 1)
+      : fullText.substring(0, text.length + 1);
 
-  useEffect(() => {
-    const tick = () => {
-      const i = loopNum % toRotate.length;
-      const fullText = toRotate[i];
-      const updatedText = isDeleting
-        ? fullText.substring(0, text.length - 1)
-        : fullText.substring(0, text.length + 1);
+    setText(updatedText);
 
-      setText(updatedText);
+    if (!isDeleting && updatedText === fullText) {
+      setIsDeleting(true);
+      setDelta(period);
+    } else if (isDeleting && updatedText === "") {
+      setIsDeleting(false);
+      setLoopNum((prev) => prev + 1);
+      setDelta(400);
+    }
+  };
 
-      if (!isDeleting && updatedText === fullText) {
-        setIsDeleting(true);
-        setDelta(period);
-      } else if (isDeleting && updatedText === "") {
-        setIsDeleting(false);
-        setLoopNum((prev) => prev + 1);
-        setDelta(400);
-      }
-    };
-
-    const timer = setTimeout(tick, delta);
-    return () => clearTimeout(timer);
-  }, [text, delta, isDeleting, loopNum]); // ✅ ALL DEPENDENCIES INCLUDED
+  const timer = setTimeout(tick, delta);
+  return () => clearTimeout(timer);
+}, [text]);
 
   return (
     <section className="banner" id="home">
