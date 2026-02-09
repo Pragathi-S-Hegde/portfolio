@@ -10,35 +10,33 @@ export const Banner = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(200);
+
   const toRotate = ["Frontend Developer"];
   const period = 1800;
 
   useEffect(() => {
-    const ticker = setInterval(() => {
-      tick();
-    }, delta);
+    const tick = () => {
+      const i = loopNum % toRotate.length;
+      const fullText = toRotate[i];
+      const updatedText = isDeleting
+        ? fullText.substring(0, text.length - 1)
+        : fullText.substring(0, text.length + 1);
 
+      setText(updatedText);
+
+      if (!isDeleting && updatedText === fullText) {
+        setIsDeleting(true);
+        setDelta(period);
+      } else if (isDeleting && updatedText === "") {
+        setIsDeleting(false);
+        setLoopNum(loopNum + 1);
+        setDelta(400);
+      }
+    };
+
+    const ticker = setInterval(tick, delta);
     return () => clearInterval(ticker);
-  }, [text]);
-
-  const tick = () => {
-    const i = loopNum % toRotate.length;
-    const fullText = toRotate[i];
-    const updatedText = isDeleting
-      ? fullText.substring(0, text.length - 1)
-      : fullText.substring(0, text.length + 1);
-
-    setText(updatedText);
-
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setDelta(period);
-    } else if (isDeleting && updatedText === "") {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setDelta(400);
-    }
-  };
+  }, [text, delta, isDeleting, loopNum]); // ✅ FIXED
 
   return (
     <section className="banner" id="home">
@@ -55,9 +53,7 @@ export const Banner = () => {
                 >
                   <h1>
                     Hi, I’m{" "}
-                    <span className="name-highlight">
-                      Pragathi
-                    </span>
+                    <span className="name-highlight">Pragathi</span>
                     <br />
                     <span className="txt-rotate">
                       <span className="wrap">{text}</span>
@@ -69,9 +65,7 @@ export const Banner = () => {
                     currently working as a{" "}
                     <strong>Software Engineer Trainee at Saksoft</strong>,
                     actively contributing to the development of responsive and
-                    user-friendly web applications. I enjoy building clean,
-                    scalable, and visually engaging interfaces that enhance user
-                    experience and align with business requirements.
+                    user-friendly web applications.
                   </p>
 
                   <button
