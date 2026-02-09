@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import headerImg from "../assets/img/header-img.svg";
 import { ArrowRightCircle } from "react-bootstrap-icons";
@@ -10,20 +10,15 @@ export const Banner = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(200);
+
   const toRotate = ["Frontend Developer"];
   const period = 1800;
 
-  useEffect(() => {
-    const ticker = setInterval(() => {
-      tick();
-    }, delta);
-
-    return () => clearInterval(ticker);
-  }, [text]);
-
-  const tick = () => {
+  // ✅ ESLINT-SAFE tick function
+  const tick = useCallback(() => {
     const i = loopNum % toRotate.length;
     const fullText = toRotate[i];
+
     const updatedText = isDeleting
       ? fullText.substring(0, text.length - 1)
       : fullText.substring(0, text.length + 1);
@@ -35,10 +30,16 @@ export const Banner = () => {
       setDelta(period);
     } else if (isDeleting && updatedText === "") {
       setIsDeleting(false);
-      setLoopNum(loopNum + 1);
+      setLoopNum((prev) => prev + 1);
       setDelta(400);
     }
-  };
+  }, [isDeleting, loopNum, text, period, toRotate]);
+
+  // ✅ ESLINT-SAFE useEffect
+  useEffect(() => {
+    const timer = setTimeout(tick, delta);
+    return () => clearTimeout(timer);
+  }, [tick, delta]);
 
   return (
     <section className="banner" id="home">
@@ -55,9 +56,7 @@ export const Banner = () => {
                 >
                   <h1>
                     Hi, I’m{" "}
-                    <span className="name-highlight">
-                      Pragathi
-                    </span>
+                    <span className="name-highlight">Pragathi</span>
                     <br />
                     <span className="txt-rotate">
                       <span className="wrap">{text}</span>
@@ -68,10 +67,8 @@ export const Banner = () => {
                     I am an enthusiastic <strong>Frontend Developer</strong>{" "}
                     currently working as a{" "}
                     <strong>Software Engineer Trainee at Saksoft</strong>,
-                    actively contributing to the development of responsive and
-                    user-friendly web applications. I enjoy building clean,
-                    scalable, and visually engaging interfaces that enhance user
-                    experience and align with business requirements.
+                    actively contributing to responsive and user-friendly
+                    web applications.
                   </p>
 
                   <button
