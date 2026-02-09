@@ -1,0 +1,604 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+
+
+/************ Custom Font ************/
+@font-face {
+  font-family: Centra;
+  src: url('./assets/font/CentraNo2-Bold.ttf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: Centra;
+  src: url('./assets/font/CentraNo2-Medium.ttf');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Centra;
+  src: url('./assets/font/CentraNo2-Book.ttf');
+  font-weight: 400;
+}
+
+/************ Default Css ************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+body {
+  font-weight: 400;
+  overflow-x: hidden;
+  position: relative;
+  background-color: #121212 !important;
+  color: #fff !important;
+  font-family: 'Centra', sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+}
+
+p,
+a,
+li,
+button,
+ul {
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+button {
+  border: 0;
+  background-color: transparent;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+@media (min-width:1700px) {
+  main .container {
+    max-width: 100%;
+    padding: 0 150px;
+  }
+}
+
+p.success {
+  color: green;
+}
+
+p.danger {
+  color: red;
+}
+
+/************ NAVBAR BASE ************/
+nav.navbar {
+  padding: 18px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 9999;
+  transition: all 0.3s ease-in-out;
+  background: transparent;
+}
+
+/* Navbar on scroll */
+nav.navbar.scrolled {
+  padding: 10px 0;
+  background: rgba(18, 18, 18, 0.95);
+  backdrop-filter: blur(6px);
+}
+
+/************ BRAND ************/
+.brand-name {
+  color: #ffffff !important;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/************ NAV LINKS ************/
+nav.navbar .navbar-nav {
+  margin-right: 24px;
+  /* ✅ space after Projects */
+}
+
+nav.navbar .navbar-nav .nav-link.navbar-link {
+  font-weight: 700;
+  color: #ffffff !important;
+  font-size: 18px;
+  padding: 0 18px;
+  /* tighter = cleaner */
+  letter-spacing: 0.8px;
+  opacity: 1;
+}
+
+nav.navbar .navbar-nav .nav-link.navbar-link:hover {
+  opacity: 0.9;
+}
+
+/************ RIGHT SECTION ************/
+span.navbar-text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 10px;
+  /* move buttons slightly left */
+}
+
+/************ BUTTONS (View Resume + Let’s Connect) ************/
+/************ BUTTONS (Reduced Size) ************/
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 44px;        /* ⬇ reduced from 50px */
+  min-width: 150px;        /* ⬇ reduced from 170px */
+  padding: 0 22px;         /* ⬇ tighter padding */
+
+  font-weight: 700;
+  font-size: 14px;         /* ⬇ slightly smaller text */
+  line-height: 1;
+
+  color: #ffffff !important;
+  background: transparent;
+  border: 1px solid #ffffff;
+
+  text-decoration: none !important;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  transition: all 0.3s ease-in-out;
+}
+
+.nav-btn:hover {
+  background: #ffffff;
+  color: #121212 !important;
+}
+
+
+/************ MOBILE TOGGLE ************/
+nav.navbar .navbar-toggler {
+  border: none;
+}
+
+nav.navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+nav.navbar .navbar-toggler-icon {
+  width: 24px;
+  height: 17px;
+  background-image: none;
+  border-bottom: 2px solid #ffffff;
+  position: relative;
+}
+
+nav.navbar .navbar-toggler-icon::before,
+nav.navbar .navbar-toggler-icon::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: #ffffff;
+  position: absolute;
+  left: 0;
+}
+
+nav.navbar .navbar-toggler-icon::before {
+  top: 0;
+}
+
+nav.navbar .navbar-toggler-icon::after {
+  top: 8px;
+}
+
+
+
+/************ Banner Css ************/
+.banner {
+  margin-top: 0;
+  padding: 260px 0 100px 0;
+  background-image: url('./assets/img/banner-bg.png');
+  background-position: top center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.banner .tagline {
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 8px 10px;
+  background: linear-gradient(90.21deg, rgba(170, 54, 124, 0.5) -5.91%, rgba(74, 47, 189, 0.5) 111.58%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.banner h1 {
+  font-size: 65px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.banner p {
+  color: #B8B8B8;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  line-height: 1.5em;
+  width: 96%;
+}
+
+.banner button {
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  margin-top: 60px;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+}
+
+.banner button svg {
+  font-size: 25px;
+  margin-left: 10px;
+  transition: 0.3s ease-in-out;
+  line-height: 1;
+}
+
+.banner button:hover svg {
+  margin-left: 25px;
+}
+
+.banner img {
+  animation: updown 3s linear infinite;
+}
+
+@keyframes updown {
+  0% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(20px);
+  }
+
+  100% {
+    transform: translateY(-20px);
+  }
+}
+
+.txt-rotate>.wrap {
+  border-right: 0.08em solid #666;
+}
+
+/************ Skills Css ************/
+.skill {
+  padding: 0 0 50px 0;
+  position: relative;
+}
+
+.skill-bx {
+  background: #151515;
+  border-radius: 64px;
+  text-align: center;
+  padding: 60px 50px;
+  margin-top: -60px;
+}
+
+.skill h2 {
+  font-size: 45px;
+  font-weight: 700;
+}
+
+.skill p {
+  color: #B8B8B8;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  line-height: 1.5em;
+  margin: 14px 0 75px 0;
+}
+
+.skill-slider {
+  width: 80%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.skill-slider .item img {
+  width: 50%;
+  margin: 0 auto 15px auto;
+}
+
+.background-image-left {
+  top: 28%;
+  position: absolute;
+  bottom: 0;
+  width: 40%;
+  z-index: -4;
+}
+
+/************ Projects Section ************/
+.project {
+  padding: 100px 0;
+  background-color: #121212;
+}
+
+.section-title {
+  font-size: 45px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-subtitle {
+  max-width: 780px;
+  margin: 16px auto 60px;
+  text-align: center;
+  font-size: 18px;
+  color: #b8b8b8;
+}
+
+/************ Project Cards ************/
+.project-grid {
+  row-gap: 35px;
+}
+
+.project-card {
+  display: block;
+  height: 100%;
+  padding: 28px;
+  background: #151515;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(170, 54, 124, 0.6);
+  box-shadow: 0 12px 35px rgba(170, 54, 124, 0.25);
+}
+
+/* Title */
+.project-title-text {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* Tags */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.project-tag {
+  background: rgba(170, 54, 124, 0.15);
+  color: #ffffff;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(170, 54, 124, 0.4);
+}
+
+/* Description */
+.project-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d1d1d1;
+}
+
+/************ Mobile ************/
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 34px;
+  }
+
+  .project-card {
+    padding: 22px;
+  }
+}
+
+
+/************ Projects Css ************/
+.contact {
+  background: linear-gradient(90.21deg, #AA367C -5.91%, #4A2FBD 111.58%);
+  padding: 60px 0 200px 0;
+}
+
+.contact img {
+  width: 92%;
+}
+
+.contact h2 {
+  font-size: 45px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.contact form input,
+.contact form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  color: #fff;
+  margin: 0 0 8px 0;
+  padding: 18px 26px;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  transition: 0.3s ease-in-out;
+}
+
+.contact form input:focus,
+.contact form textarea:focus {
+  background: rgba(255, 255, 255, 1);
+  color: #121212;
+}
+
+.contact form input::placeholder,
+.contact form textarea::placeholder {
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.contact form input:focus::placeholder,
+.contact form textarea:focus::placeholder {
+  color: #121212;
+  opacity: 0.8;
+}
+
+.contact form button {
+  font-weight: 700;
+  color: #000;
+  background-color: #fff;
+  padding: 14px 48px;
+  font-size: 18px;
+  margin-top: 25px;
+  border-radius: 0;
+  position: relative;
+  transition: 0.3s ease-in-out;
+}
+
+.contact form button span {
+  z-index: 1;
+  position: relative;
+}
+
+.contact form button:hover {
+  color: #fff;
+}
+
+.contact form button::before {
+  content: "";
+  background: #121212;
+  width: 0;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  transition: 0.3s ease-in-out;
+}
+
+.contact form button:hover::before {
+  width: 100%;
+}
+
+
+.contact {
+  padding: 80px 0;
+  /* reduced from too-large padding */
+}
+
+.contact form {
+  margin-top: 20px;
+}
+
+.contact textarea {
+  resize: none;
+}
+
+.footer {
+  padding: 30px 0 20px;
+  background-color: #121212;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: #fff;
+  color: #121212;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #b8b8b8;
+}
+
+
+
+/* 🔥 STRONG BRAND NAME */
+nav.navbar .navbar-brand {
+  font-size: 34px;
+  /* Bigger */
+  font-weight: 800;
+  /* Bold */
+  color: #ffffff !important;
+  letter-spacing: 1.2px;
+  line-height: 1;
+  opacity: 1 !important;
+  text-transform: none;
+}
+
+/* Optional: subtle hover effect */
+nav.navbar .navbar-brand:hover {
+  color: #ffffff;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  nav.navbar .navbar-brand {
+    font-size: 24px;
+  }
+}
