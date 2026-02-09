@@ -29,20 +29,19 @@ export const Banner = () => {
         setDelta(period);
       } else if (isDeleting && updatedText === "") {
         setIsDeleting(false);
-        setLoopNum(loopNum + 1);
+        setLoopNum((prev) => prev + 1);
         setDelta(400);
       }
     };
 
-    const ticker = setInterval(tick, delta);
-    return () => clearInterval(ticker);
-  }, [text, delta, isDeleting, loopNum]); // ✅ FIXED
+    const timer = setTimeout(tick, delta);
+    return () => clearTimeout(timer);
+  }, [text, delta, isDeleting, loopNum]); // ✅ ALL DEPENDENCIES INCLUDED
 
   return (
     <section className="banner" id="home">
       <Container>
         <Row className="align-items-center">
-          {/* LEFT CONTENT */}
           <Col xs={12} md={6} xl={7}>
             <TrackVisibility>
               {({ isVisible }) => (
@@ -52,8 +51,7 @@ export const Banner = () => {
                   }
                 >
                   <h1>
-                    Hi, I’m{" "}
-                    <span className="name-highlight">Pragathi</span>
+                    Hi, I’m <span className="name-highlight">Pragathi</span>
                     <br />
                     <span className="txt-rotate">
                       <span className="wrap">{text}</span>
@@ -63,9 +61,7 @@ export const Banner = () => {
                   <p>
                     I am an enthusiastic <strong>Frontend Developer</strong>{" "}
                     currently working as a{" "}
-                    <strong>Software Engineer Trainee at Saksoft</strong>,
-                    actively contributing to the development of responsive and
-                    user-friendly web applications.
+                    <strong>Software Engineer Trainee at Saksoft</strong>.
                   </p>
 
                   <button
@@ -82,7 +78,6 @@ export const Banner = () => {
             </TrackVisibility>
           </Col>
 
-          {/* RIGHT IMAGE */}
           <Col xs={12} md={6} xl={5}>
             <TrackVisibility>
               {({ isVisible }) => (
