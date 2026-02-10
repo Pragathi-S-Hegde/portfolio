@@ -11,10 +11,11 @@ export const Banner = () => {
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(200);
 
-  const toRotate = ["Frontend Developer"];
   const period = 1800;
 
   const tick = useCallback(() => {
+    const toRotate = ["Frontend Developer"];
+
     const i = loopNum % toRotate.length;
     const fullText = toRotate[i];
     const updatedText = isDeleting
@@ -31,7 +32,7 @@ export const Banner = () => {
       setLoopNum((prev) => prev + 1);
       setDelta(400);
     }
-  }, [isDeleting, loopNum, text, toRotate, period]);
+  }, [isDeleting, loopNum, text, period]);
 
   useEffect(() => {
     const timer = setTimeout(tick, delta);
